@@ -1,8 +1,25 @@
+using AAePizzaHub.Core.Concrete;
+using AAePizzaHub.Core.Contracts;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddHttpClient("ePizaApi", options =>
+{
+    options.BaseAddress = new Uri(builder.Configuration["EpizzaAPI:Url"]!);
+    options.DefaultRequestHeaders.Add("Accept", "application/json");
+    options.Timeout = TimeSpan.FromMinutes(5);
+});
 
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+    options.LoginPath = "/Login/Login";
+    options.LogoutPath = "/Login/Logout";
+});
+builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -22,6 +39,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Dashboard}/{action=Index}/{id?}");
 
 app.Run();

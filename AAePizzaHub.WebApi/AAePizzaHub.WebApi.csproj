@@ -7,7 +7,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AAePizzaHub.Core\AAePizzaHub.Core.csproj" />
+    <ProjectReference Include="..\AAePizzaHub.Infrastructure\AAePizzaHub.Infrastructure.csproj" />
+    <ProjectReference Include="..\AAePizzaHub.Models\AAePizzaHub.Models.csproj" />
+    <ProjectReference Include="..\AAePizzaHub.Respositories\AAePizzaHub.Respositories.csproj" />
+    <ProjectReference Include="..\AAePizzaHub.UI\AAePizzaHub.UI.csproj" />
   </ItemGroup>
 
 </Project>
